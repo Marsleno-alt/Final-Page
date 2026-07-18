@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Games Catalog - PlayStation</title>
+    <link rel="icon" href="../img/playstation.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="page-loader" id="page-loader">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="scene" data-scene>
+      <span class="backdrop-orb backdrop-orb--top"></span>
+      <span class="backdrop-orb backdrop-orb--cap"></span>
+      <span class="backdrop-orb backdrop-orb--bottom"></span>
+      <span class="backdrop-orb backdrop-orb--right"></span>
+
+      <main class="hero-card" aria-label="Games Catalog">
+        <span class="card-glow card-glow--left"></span>
+        <span class="card-glow card-glow--right"></span>
+
+        <header class="topbar">
+          <div class="brand-group">
+            <button
+              class="btn-back"
+              onclick="history.back()"
+              aria-label="Go back"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <a class="brand" href="../index.html" aria-label="PlayStation home">
+              <i class="fa-brands fa-playstation"></i>
+            </a>
+          </div>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+
+          <nav
+            class="nav-menu"
+            id="primary-navigation"
+            data-nav-menu
+            aria-label="Primary navigation"
+          >
+            <a href="../index.html">Home</a>
+            <a href="../html/consoles.html">Consoles</a>
+            <a href="../html/play.html">Play</a>
+            <a href="../html/products.html">Products</a>
+            <a href="../html/news.html">News</a>
+            <a href="../html/contact.html">Contact Us</a>
+          </nav>
+        </header>
+
+        <section class="games-section">
+          <div class="games-header">
+            <h1>PS5™ Games</h1>
+            <p>
+              Explore an incredible catalog of exclusive titles and
+              cross-generation blockbusters.
+            </p>
+          </div>
+
+          <div class="games-grid">
+            <div class="game-card">
+              <div class="game-img-wrapper">
+                <img
+                  class="game-img"
+                  src="../img/spider.jpg"
+                  alt="Spider-Man 2"
+                />
+              </div>
+              <h3 class="game-title">Marvel's Spider-Man 2</h3>
+              <p class="game-genre">Action / Adventure</p>
+              <div class="game-footer">
+                <p class="game-price">$69.99</p>
+                <button
+                  class="btn-play"
+                  onclick="
+                    goToCheckout(
+                      'Marvels Spider-Man 2',
+                      69.99,
+                      '../img/spider.jpg',
+                    )
+                  "
+                >
+                  Buy Now
+                </button>
+              </div>
+            </div>
+
+            <div class="game-card">
+              <div class="game-img-wrapper">
+                <img
+                  class="game-img"
+                  src="../img/god of ranger.jpg"
+                  alt="God of War"
+                />
+              </div>
+              <h3 class="game-title">God of War Ragnarök</h3>
+              <p class="game-genre">Action RPG</p>
+              <div class="game-footer">
+                <p class="game-price">$59.99</p>
+                <button
+                  class="btn-play"
+                  onclick="
+                    goToCheckout(
+                      'God of War Ragnarök',
+                      59.99,
+                      '../img/god of ranger.jpg',
+                    )
+                  "
+                >
+                  Buy Now
+                </button>
+              </div>
+            </div>
+
+            <div class="game-card">
+              <div class="game-img-wrapper">
+                <img
+                  class="game-img"
+                  src="../img/the last.png"
+                  alt="The Last of Us"
+                />
+              </div>
+              <h3 class="game-title">The Last of Us Part II</h3>
+              <p class="game-genre">Survival Horror</p>
+              <div class="game-footer">
+                <p class="game-price">Included</p>
+                <button
+                  class="btn-play"
+                  style="background: rgba(255, 255, 255, 0.2)"
+                >
+                  PS Plus
+                </button>
+              </div>
+            </div>
+
+            <div class="game-card">
+              <div class="game-img-wrapper">
+                <img class="game-img" src="../img/Horizon.jpg" alt="Horizon" />
+              </div>
+              <h3 class="game-title">Horizon Forbidden West</h3>
+              <p class="game-genre">Open World / RPG</p>
+              <div class="game-footer">
+                <p class="game-price">$49.99</p>
+                <button
+                  class="btn-play"
+                  onclick="
+                    goToCheckout(
+                      'Horizon Forbidden West',
+                      49.99,
+                      '../img/horizon.jpg',
+                    )
+                  "
+                >
+                  Buy Now
+                </button>
+              </div>
+            </div>
+
+            <div class="game-card">
+              <div class="game-img-wrapper">
+                <img
+                  class="game-img"
+                  src="../img/ghost.jpg"
+                  alt="Ghost of Tsushima"
+                />
+              </div>
+              <h3 class="game-title">Ghost of Tsushima</h3>
+              <p class="game-genre">Action / Stealth</p>
+              <div class="game-footer">
+                <p class="game-price">$39.99</p>
+                <button
+                  class="btn-play"
+                  onclick="
+                    goToCheckout('Ghost of Tsushima', 39.99, '../img/ghost.jpg')
+                  "
+                >
+                  Buy Now
+                </button>
+              </div>
+            </div>
+
+            <div class="game-card">
+              <div class="game-img-wrapper">
+                <img
+                  class="game-img"
+                  src="../img/gran-turismo-7.jpg"
+                  alt="Gran Turismo"
+                />
+              </div>
+              <h3 class="game-title">Gran Turismo 7</h3>
+              <p class="game-genre">Racing Simulator</p>
+              <div class="game-footer">
+                <p class="game-price">$69.99</p>
+                <button
+                  class="btn-play"
+                  onclick="
+                    goToCheckout(
+                      'Gran Turismo 7',
+                      69.99,
+                      '../img/gran-turismo-7.jpg',
+                    )
+                  "
+                >
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

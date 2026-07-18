@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Chat - PlayStation</title>
+    <link rel="icon" href="../img/playstation.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- شاشة التحميل -->
+    <div class="page-loader" id="page-loader">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="scene" data-scene>
+      <span class="backdrop-orb backdrop-orb--top"></span>
+      <span class="backdrop-orb backdrop-orb--cap"></span>
+      <span class="backdrop-orb backdrop-orb--bottom"></span>
+      <span class="backdrop-orb backdrop-orb--right"></span>
+
+      <main class="hero-card" aria-label="Live Chat Page">
+        <span class="card-glow card-glow--left"></span>
+        <span class="card-glow card-glow--right"></span>
+
+        <!-- Header / Navbar -->
+        <header class="topbar">
+          <div class="brand-group">
+            <button
+              class="btn-back"
+              onclick="history.back()"
+              aria-label="Go back"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <a class="brand" href="../index.html" aria-label="PlayStation home">
+              <i class="fa-brands fa-playstation"></i>
+            </a>
+          </div>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+
+          <nav
+            class="nav-menu"
+            id="primary-navigation"
+            data-nav-menu
+            aria-label="Primary navigation"
+          >
+            <a href="../index.html">Home</a>
+            <a href="../html/contact.html">Support</a>
+            <a href="../html/chat.html" style="color: #fff">Live Chat</a>
+          </nav>
+        </header>
+
+        <!-- منطقة المحادثة -->
+        <section class="chat-container">
+          <!-- القائمة الجانبية (المحادثات السابقة / الأقسام) -->
+          <aside class="chat-sidebar">
+            <h3>Support Teams</h3>
+
+            <div class="chat-contact active">
+              <div class="contact-avatar">
+                <i class="fa-solid fa-headset"></i>
+              </div>
+              <div>
+                <p style="margin: 0; font-size: 14px; font-weight: 600">
+                  Technical Support
+                </p>
+                <p style="margin: 0; font-size: 11px; color: var(--cyan)">
+                  Online
+                </p>
+              </div>
+            </div>
+
+            <div class="chat-contact">
+              <div class="contact-avatar" style="background: var(--pink)">
+                <i class="fa-solid fa-credit-card"></i>
+              </div>
+              <div>
+                <p style="margin: 0; font-size: 14px; font-weight: 600">
+                  Billing & Refunds
+                </p>
+                <p
+                  style="
+                    margin: 0;
+                    font-size: 11px;
+                    color: rgba(255, 255, 255, 0.5);
+                  "
+                >
+                  Away
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- نافذة المحادثة الأساسية -->
+          <section class="chat-main">
+            <!-- رأس المحادثة -->
+            <div class="chat-header">
+              <div
+                class="contact-avatar"
+                style="width: 40px; height: 40px; font-size: 18px"
+              >
+                <i class="fa-solid fa-headset"></i>
+              </div>
+              <div>
+                <h2 style="margin: 0; font-size: 16px">
+                  Technical Support Agent
+                </h2>
+                <p style="margin: 0; font-size: 12px; color: var(--cyan)">
+                  Typically replies in 2 minutes
+                </p>
+              </div>
+            </div>
+
+            <!-- الرسائل -->
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-message received">
+                Hello! Welcome to PlayStation Support. How can I assist you
+                today?
+              </div>
+              <div class="chat-message sent">
+                Hi, my DualSense controller is not connecting to my PS5 console.
+              </div>
+              <div class="chat-message received">
+                I can certainly help you with that! Have you tried resetting the
+                controller using the small button on the back?
+              </div>
+            </div>
+
+            <!-- مكان الكتابة -->
+            <form
+              class="chat-input-area"
+              onsubmit="
+                event.preventDefault();
+                alert('Message feature will be connected to backend soon!');
+              "
+            >
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Type your message here..."
+                required
+              />
+              <button type="submit" class="btn-send">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

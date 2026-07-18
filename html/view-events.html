@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Upcoming Events - PlayStation</title>
+    <link rel="icon" href="../img/playstation.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- شاشة التحميل -->
+    <div class="page-loader" id="page-loader">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="scene" data-scene>
+      <span class="backdrop-orb backdrop-orb--top"></span>
+      <span class="backdrop-orb backdrop-orb--cap"></span>
+      <span class="backdrop-orb backdrop-orb--bottom"></span>
+      <span class="backdrop-orb backdrop-orb--right"></span>
+
+      <main class="hero-card" aria-label="Events Page">
+        <span class="card-glow card-glow--left"></span>
+        <span class="card-glow card-glow--right"></span>
+
+        <!-- Header / Navbar -->
+        <header class="topbar">
+          <div class="brand-group">
+            <button
+              class="btn-back"
+              onclick="history.back()"
+              aria-label="Go back"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <a class="brand" href="../index.html" aria-label="PlayStation home">
+              <i class="fa-brands fa-playstation"></i>
+            </a>
+          </div>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+
+          <nav
+            class="nav-menu"
+            id="primary-navigation"
+            data-nav-menu
+            aria-label="Primary navigation"
+          >
+            <a href="../index.html">Home</a>
+            <a href="../html/explore.html">Explore</a>
+            <a href="../html/view-events.html" style="color: #fff">Events</a>
+            <a href="../html/book-now.html">Book Now</a>
+          </nav>
+        </header>
+
+        <!-- منطقة الأحداث -->
+        <section class="events-section">
+          <div class="events-header">
+            <h1>Upcoming Events</h1>
+            <p>
+              Don't miss out on our latest game showcases, tournaments, and
+              community meetups.
+            </p>
+          </div>
+
+          <div class="events-grid">
+            <!-- الحدث الأول -->
+            <div class="event-card">
+              <div class="event-date-row">
+                <div class="event-calendar-box">
+                  <span>SEP</span>
+                  <strong>15</strong>
+                </div>
+                <div class="event-info">
+                  <h3>State of Play Showcase</h3>
+                  <p>
+                    Discover the next generation of games coming to PS5 and PS
+                    VR2.
+                  </p>
+                </div>
+              </div>
+              <div class="event-footer">
+                <div class="event-location">
+                  <i class="fa-solid fa-video"></i> Online Broadcast
+                </div>
+                <button class="btn-event" onclick="alert('Reminder set!')">
+                  Remind Me
+                </button>
+              </div>
+            </div>
+
+            <!-- الحدث الثاني -->
+            <div class="event-card">
+              <div class="event-date-row">
+                <div
+                  class="event-calendar-box"
+                  style="background: var(--pink); color: #fff"
+                >
+                  <span>OCT</span>
+                  <strong>02</strong>
+                </div>
+                <div class="event-info">
+                  <h3>EA Sports FC™ Tournament</h3>
+                  <p>
+                    Join the community tournament and compete for exclusive
+                    prizes.
+                  </p>
+                </div>
+              </div>
+              <div class="event-footer">
+                <div class="event-location">
+                  <i class="fa-solid fa-gamepad"></i> PlayStation Network
+                </div>
+                <button
+                  class="btn-event"
+                  onclick="window.location.href = 'book-now.html'"
+                >
+                  Register
+                </button>
+              </div>
+            </div>
+
+            <!-- الحدث الثالث -->
+            <div class="event-card">
+              <div class="event-date-row">
+                <div
+                  class="event-calendar-box"
+                  style="background: var(--violet); color: #fff"
+                >
+                  <span>NOV</span>
+                  <strong>20</strong>
+                </div>
+                <div class="event-info">
+                  <h3>PS VR2 Community Meetup</h3>
+                  <p>
+                    Try the latest virtual reality titles and meet other
+                    enthusiasts.
+                  </p>
+                </div>
+              </div>
+              <div class="event-footer">
+                <div class="event-location">
+                  <i class="fa-solid fa-location-dot"></i> Official Stores
+                </div>
+                <button
+                  class="btn-event"
+                  onclick="window.location.href = 'book-now.html'"
+                >
+                  Book Slot
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

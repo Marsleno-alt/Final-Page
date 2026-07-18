@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Play - PlayStation</title>
+    <link rel="icon" href="../img/playstation.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="page-loader" id="page-loader">
+      <div class="spinner"></div>
+    </div>
+    <div class="scene" data-scene>
+      <span class="backdrop-orb backdrop-orb--top"></span>
+      <span class="backdrop-orb backdrop-orb--cap"></span>
+      <span class="backdrop-orb backdrop-orb--bottom"></span>
+      <span class="backdrop-orb backdrop-orb--right"></span>
+
+      <main class="hero-card" aria-label="Dualshock product landing page">
+        <span class="card-glow card-glow--left"></span>
+        <span class="card-glow card-glow--right"></span>
+        <span class="bubble bubble--tiny-top"></span>
+        <span class="bubble bubble--small-left"></span>
+        <span class="bubble bubble--mini-copy"></span>
+        <span class="bubble bubble--bottom-pill"></span>
+        <span class="bubble bubble--bottom-dot"></span>
+
+        <header class="topbar">
+          <div class="brand-group">
+            <button
+              class="btn-back"
+              onclick="history.back()"
+              aria-label="Go back"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <a class="brand" href="../index.html" aria-label="PlayStation home">
+              <i class="fa-brands fa-playstation"></i>
+            </a>
+          </div>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+
+          <nav
+            class="nav-menu"
+            id="primary-navigation"
+            data-nav-menu
+            aria-label="Primary navigation"
+          >
+            <a href="../index.html">Home</a>
+            <a href="../html/consoles.html">Consoles</a>
+            <a href="../html/products.html">Products</a>
+            <a href="../html/play.html" style="color: #fff">Play</a>
+            <a href="../html/contact.html">Contact Us</a>
+            <a href="../html/news.html">News</a>
+            <a href="../html/tickets.html">Tickets</a>
+          </nav>
+        </header>
+
+        <section class="hero-content">
+          <div class="hero-copy">
+            <span class="eyebrow">Gaming</span>
+            <h1>Play</h1>
+            <p>
+              Dive into an incredible catalog of exclusive titles and
+              cross-generation blockbusters. The world of immersive gaming
+              awaits you right now.
+            </p>
+            <div class="hero-actions" aria-label="Product actions">
+              <a class="btn btn--dark" href="../html/games.html">Games</a>
+              <a class="btn btn--light" href="../html/psplus.html">PS Plus</a>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true" data-hero-art>
+            <span class="bubble bubble--back-big"></span>
+            <span class="bubble bubble--back-mid"></span>
+            <span class="bubble bubble--front-big"></span>
+            <span class="bubble bubble--front-pink"></span>
+            <span class="bubble bubble--front-low"></span>
+            <img
+              class="controller"
+              src="../img/pes5.png"
+              alt=""
+              loading="eager"
+            />
+          </div>
+        </section>
+
+        <span class="signature">youknow</span>
+      </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

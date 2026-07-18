@@ -1,0 +1,2441 @@
+/* =========================================
+   1. Variables
+   ========================================= */
+:root {
+  --font-main: "Poppins", "Segoe UI", Arial, sans-serif;
+  --white: #ffffff;
+  --ink: #15151c;
+  --muted-white: rgba(255, 255, 255, 0.68);
+  --glass-line: rgba(255, 255, 255, 0.48);
+  --violet-deep: #4f43e6;
+  --violet: #735cff;
+  --blue: #61b0ff;
+  --cyan: #a8fff2;
+  --pink: #f2a4df;
+  --lavender: #c7a3ff;
+  --ease-out: cubic-bezier(0.2, 0.78, 0.27, 0.99);
+  --card-radius: clamp(34px, 6vw, 70px);
+  --nav-height: 42px;
+}
+
+/* =========================================
+   2. Globals & Resets
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-main);
+  color: var(--white);
+  background:
+    radial-gradient(
+      circle at 76% -8%,
+      rgba(160, 255, 238, 0.72) 0 7%,
+      transparent 22%
+    ),
+    radial-gradient(
+      circle at 38% -2%,
+      rgba(166, 255, 240, 0.58) 0 8%,
+      transparent 22%
+    ),
+    radial-gradient(circle at 8% 26%, rgba(73, 79, 236, 0.95), transparent 42%),
+    radial-gradient(
+      circle at 88% 62%,
+      rgba(250, 155, 219, 0.72),
+      transparent 41%
+    ),
+    linear-gradient(135deg, #584ce6 0%, #6e55ea 40%, #b678e3 100%);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.86);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   3. Main Layout & Backgrounds
+   ========================================= */
+.scene {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 10px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.scene::before {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  content: "";
+  background:
+    radial-gradient(
+      circle at 22% 16%,
+      rgba(153, 202, 255, 0.5),
+      transparent 15%
+    ),
+    radial-gradient(circle at 58% 70%, rgba(92, 63, 219, 0.5), transparent 28%),
+    linear-gradient(140deg, rgba(46, 62, 201, 0.65), rgba(220, 146, 219, 0.35));
+}
+
+.backdrop-orb,
+.bubble,
+.card-glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.backdrop-orb,
+.bubble {
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 28% 23%,
+    rgba(255, 255, 255, 0.92) 0 5%,
+    rgba(255, 211, 246, 0.82) 17%,
+    rgba(120, 231, 255, 0.82) 45%,
+    rgba(92, 76, 255, 0.9) 78%,
+    rgba(77, 55, 222, 0.94) 100%
+  );
+  box-shadow:
+    inset -18px -28px 38px rgba(70, 61, 219, 0.28),
+    inset 16px 12px 28px rgba(255, 255, 255, 0.2),
+    0 26px 65px rgba(66, 55, 199, 0.28);
+}
+
+.backdrop-orb--top {
+  top: -115px;
+  left: 25%;
+  width: clamp(190px, 25vw, 330px);
+  aspect-ratio: 1;
+  opacity: 0.7;
+}
+
+.backdrop-orb--cap {
+  top: -116px;
+  left: 32%;
+  width: clamp(82px, 12vw, 145px);
+  aspect-ratio: 1;
+  opacity: 0.92;
+}
+
+.backdrop-orb--right {
+  top: -98px;
+  right: 13%;
+  width: clamp(250px, 29vw, 390px);
+  aspect-ratio: 1 / 0.85;
+  border-radius: 46% 54% 45% 54%;
+  opacity: 0.78;
+}
+
+.backdrop-orb--bottom {
+  bottom: -138px;
+  left: 18%;
+  width: clamp(160px, 20vw, 230px);
+  aspect-ratio: 1 / 1.12;
+  opacity: 0.72;
+}
+
+/* =========================================
+   4. Hero Card
+   ========================================= */
+.hero-card {
+  position: relative;
+  width: min(1160px, 94vw);
+  height: calc(100vh - 20px);
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.43);
+  border-radius: var(--card-radius);
+  background:
+    radial-gradient(
+      circle at 76% 7%,
+      rgba(120, 238, 246, 0.54) 0 6%,
+      transparent 23%
+    ),
+    radial-gradient(
+      circle at 46% 52%,
+      rgba(76, 82, 255, 0.45),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 92% 38%,
+      rgba(235, 174, 214, 0.72),
+      transparent 31%
+    ),
+    linear-gradient(
+      124deg,
+      rgba(96, 91, 245, 0.91) 0%,
+      rgba(117, 92, 244, 0.84) 46%,
+      rgba(222, 164, 219, 0.74) 100%
+    );
+  box-shadow:
+    0 30px 90px rgba(40, 32, 142, 0.48),
+    inset 0 0 0 10px rgba(255, 255, 255, 0.06),
+    inset 0 -24px 0 rgba(62, 56, 198, 0.24),
+    inset 0 22px 52px rgba(255, 255, 255, 0.12);
+}
+
+.hero-card::before {
+  position: absolute;
+  inset: 18px;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: calc(var(--card-radius) - 16px);
+  box-shadow:
+    inset 0 2px 7px rgba(255, 255, 255, 0.18),
+    inset 0 -16px 32px rgba(41, 34, 177, 0.1);
+  pointer-events: none;
+}
+
+.hero-card::after {
+  position: absolute;
+  right: 13%;
+  bottom: 0px;
+  left: 15%;
+  height: 44px;
+  content: "";
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 241, 255, 0.88),
+    rgba(121, 115, 255, 0.22),
+    rgba(255, 220, 243, 0.92)
+  );
+  filter: blur(2px);
+  opacity: 0.8;
+}
+
+.card-glow--left {
+  top: 4%;
+  left: 0;
+  width: 42%;
+  height: 54%;
+  background: radial-gradient(
+    circle,
+    rgba(73, 109, 255, 0.52),
+    transparent 68%
+  );
+  transform: translateX(-26%);
+}
+
+.card-glow--right {
+  right: -8%;
+  bottom: 0;
+  width: 48%;
+  height: 66%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 184, 224, 0.58),
+    transparent 70%
+  );
+}
+
+/* =========================================
+   5. Topbar & Navigation
+   ========================================= */
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 130px 1fr 110px;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(30px, 5.3vw, 58px) clamp(34px, 9vw, 125px) 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  opacity: 0.98;
+  filter: drop-shadow(0 5px 8px rgba(51, 44, 178, 0.26));
+}
+
+.brand i {
+  font-size: 30px;
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.brand:hover i {
+  transform: scale(1.08);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 3.8vw, 50px);
+  min-height: var(--nav-height);
+  font-size: clamp(10px, 0.76vw, 12px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.53);
+  line-height: 1;
+}
+
+.nav-menu a {
+  position: relative;
+  padding: 12px 0;
+  transition:
+    color 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+.nav-menu a::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 2px;
+  content: "";
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 260ms var(--ease-out);
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  color: rgba(255, 255, 255, 0.94);
+  transform: translateY(-1px);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.signin,
+.nav-signin {
+  display: inline-grid;
+  min-width: 76px;
+  min-height: 34px;
+  place-items: center;
+  border-radius: 999px;
+  background: #101015;
+  box-shadow: 0 12px 22px rgba(32, 29, 81, 0.18);
+  color: var(--white);
+  font-size: clamp(10px, 0.79vw, 12px);
+  font-weight: 700;
+  transition:
+    transform 230ms var(--ease-out),
+    box-shadow 230ms var(--ease-out),
+    background 230ms var(--ease-out);
+}
+
+.signin:hover,
+.signin:focus-visible,
+.nav-signin:hover,
+.nav-signin:focus-visible,
+.btn--dark:hover,
+.btn--dark:focus-visible {
+  background: #050507;
+  box-shadow: 0 16px 30px rgba(28, 26, 70, 0.28);
+  transform: translateY(-2px);
+}
+
+.nav-signin,
+.nav-toggle {
+  display: none;
+}
+
+/* =========================================
+   Brand Group & Back Button (زرار الرجوع واللوجو)
+   ========================================= */
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* المسافة بين اللوجو وزرار الرجوع */
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s var(--ease-out);
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  /* حركة فخمة: الزرار يرجع لورا سنة صغيرة لما تقف عليه */
+  transform: translateX(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* تعديل بسيط على شبكة الـ Topbar 
+  عشان تدي مساحة للزرار واللوجو مع بعض 
+*/
+.topbar {
+  grid-template-columns: auto 1fr 110px;
+}
+@media (max-width: 1050px) {
+  .topbar {
+    grid-template-columns: auto 1fr 92px;
+  }
+}
+@media (max-width: 820px) {
+  .topbar {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+/* =========================================
+   6. Hero Content & Buttons
+   ========================================= */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(250px, 0.82fr) minmax(420px, 1.18fr);
+  min-height: calc(100% - 96px);
+  padding: 0 clamp(36px, 9.3vw, 128px) clamp(46px, 7vw, 74px);
+}
+
+.hero-copy {
+  align-self: center;
+  max-width: 390px;
+  transform: translateY(-12px);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 2px 71px;
+  color: rgba(255, 255, 255, 0.28);
+  font-size: clamp(10px, 0.8vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0 0 clamp(23px, 2.7vw, 32px);
+  color: #fff;
+  font-size: clamp(52px, 6.3vw, 78px);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 0.98;
+  text-shadow: 0 10px 26px rgba(63, 53, 183, 0.16);
+}
+
+.hero-copy p {
+  width: min(100%, 385px);
+  margin: 0 0 clamp(28px, 3.2vw, 38px);
+  color: rgba(255, 255, 255, 0.57);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  line-height: 1.72;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 27px);
+}
+
+.btn {
+  padding: 10px;
+  display: inline-grid;
+  min-width: 82px;
+  min-height: 46px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  font-size: clamp(12px, 0.98vw, 14px);
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
+    background 240ms var(--ease-out);
+}
+
+.btn--dark {
+  background: #101015;
+  box-shadow: 0 12px 24px rgba(25, 22, 74, 0.24);
+  color: #fff;
+}
+
+.btn--light {
+  min-width: 143px;
+  background: rgba(255, 255, 255, 0.73);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 24px rgba(70, 59, 168, 0.14);
+  color: #29283e;
+}
+
+.btn--light:hover,
+.btn--light:focus-visible {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   7. Hero Art & Bubbles
+   ========================================= */
+.hero-art {
+  position: absolute;
+  top: 12%;
+  right: 5%;
+  z-index: 3;
+  width: min(60%, 720px);
+  height: 68%;
+  transform-style: preserve-3d;
+  transition: transform 420ms var(--ease-out);
+}
+
+.controller {
+  max-width: 73%;
+  height: auto;
+  position: absolute;
+  z-index: 6;
+  top: 18%;
+  right: 0;
+  width: clamp(430px, 48vw, 610px);
+  filter: drop-shadow(0 38px 42px rgba(36, 31, 98, 0.36));
+  transform: translate3d(0, 0, 55px) rotate(-7.6deg);
+  transform-origin: 52% 50%;
+  animation: controller-drift 4.5s var(--ease-out) infinite alternate;
+}
+
+.bubble {
+  animation: float-soft 9s var(--ease-out) infinite alternate;
+}
+
+.bubble--tiny-top {
+  top: 23.5%;
+  left: 33.5%;
+  width: 71px;
+  height: 43px;
+  transform: rotate(8deg);
+  opacity: 0.95;
+}
+
+.bubble--small-left {
+  top: 38%;
+  left: 47.5%;
+  width: clamp(112px, 13vw, 156px);
+  height: clamp(150px, 16vw, 196px);
+  opacity: 0.9;
+}
+
+.bubble--mini-copy {
+  top: 58%;
+  left: 37%;
+  width: 41px;
+  height: 41px;
+  animation-delay: -1.7s;
+  opacity: 0.88;
+}
+
+.bubble--bottom-pill {
+  bottom: 3.2%;
+  left: 44%;
+  width: 110px;
+  height: 58px;
+  transform: rotate(21deg);
+  animation-delay: -2.6s;
+  opacity: 0.92;
+}
+
+.bubble--bottom-dot {
+  right: 33.8%;
+  bottom: 2.8%;
+  width: 61px;
+  height: 82px;
+  animation-delay: -3.4s;
+  opacity: 0.82;
+}
+
+.bubble--back-big {
+  top: 6%;
+  right: 7%;
+  width: clamp(190px, 21vw, 263px);
+  height: clamp(245px, 26vw, 325px);
+  border-radius: 49% 51% 46% 54%;
+  opacity: 0.92;
+}
+
+.bubble--back-mid {
+  top: 6%;
+  left: 26%;
+  width: clamp(84px, 9vw, 118px);
+  height: clamp(95px, 10vw, 128px);
+  animation-delay: -1.2s;
+  opacity: 0.88;
+}
+
+.bubble--front-big {
+  right: 13%;
+  bottom: 10%;
+  z-index: 7;
+  width: clamp(165px, 18vw, 237px);
+  height: clamp(165px, 18vw, 237px);
+  animation-delay: -0.8s;
+}
+
+.bubble--front-pink {
+  right: 10.8%;
+  bottom: 8.7%;
+  z-index: 7;
+  width: clamp(82px, 8vw, 111px);
+  height: clamp(88px, 9vw, 120px);
+  background: radial-gradient(
+    circle at 25% 20%,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 183, 238, 0.88) 28%,
+    rgba(121, 89, 255, 0.75) 78%
+  );
+  animation-delay: -2.1s;
+}
+
+.bubble--front-low {
+  right: 3.5%;
+  bottom: -3%;
+  z-index: 4;
+  width: clamp(145px, 16vw, 212px);
+  height: clamp(112px, 13vw, 164px);
+  opacity: 0.74;
+  animation-delay: -3.3s;
+}
+
+.signature {
+  position: absolute;
+  bottom: clamp(43px, 6.3vw, 70px);
+  left: clamp(48px, 10vw, 126px);
+  z-index: 4;
+  color: #fff;
+  font-size: clamp(10px, 0.82vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0;
+  opacity: 0.94;
+}
+
+/* =========================================
+   8. Forms Styles
+   ========================================= */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(100%, 360px);
+  margin-top: 15px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  margin-left: 5px;
+}
+.form-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+.form-control:focus {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.12);
+}
+.form-footer {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.form-footer a {
+  color: #fff;
+  font-weight: 600;
+  transition: color 0.3s;
+  text-decoration: underline;
+}
+.form-footer a:hover {
+  color: var(--cyan);
+}
+.btn-submit {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 5px;
+}
+
+/* =========================================
+   9. Page Loader
+   ========================================= */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(21, 21, 28, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.5s var(--ease-out),
+    visibility 0.5s var(--ease-out);
+}
+
+.page-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.spinner {
+  width: 65px;
+  height: 65px;
+  border: 4px solid rgba(255, 255, 255, 0.05);
+  border-top-color: var(--cyan);
+  border-bottom-color: var(--violet);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow:
+    0 0 25px rgba(168, 255, 242, 0.25),
+    inset 0 0 15px rgba(115, 92, 255, 0.25);
+}
+
+/* =========================================
+   10. Products Page Styles (متجر المنتجات)
+   ========================================= */
+.products-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 110px);
+  padding: 0 clamp(36px, 9.3vw, 128px) 20px;
+}
+
+.products-header h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 5px 0 5px 0;
+}
+
+.products-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+  overflow-y: auto;
+  padding-top: 20px;
+  padding-bottom: 40px;
+  padding-right: 10px;
+  scrollbar-width: none;
+}
+
+.products-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.products-grid::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.product-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition:
+    transform 0.3s var(--ease-out),
+    background 0.3s var(--ease-out);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.product-img {
+  width: 100%;
+  max-width: 160px;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 15px 15px rgba(20, 15, 60, 0.4));
+  transition: transform 0.4s var(--ease-out);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.product-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 5px;
+  color: #fff;
+}
+
+.product-price {
+  font-size: 18px;
+  color: var(--cyan);
+  font-weight: 800;
+  margin: 0 0 15px;
+}
+
+.btn-cart {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--violet);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.btn-cart:hover {
+  background: var(--violet-deep);
+  box-shadow: 0 8px 20px rgba(115, 92, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   11. Keyframes (Animations)
+   ========================================= */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes controller-drift {
+  from {
+    transform: translate3d(-4px, -2px, 55px) rotate(-7.9deg);
+  }
+  to {
+    transform: translate3d(8px, 9px, 55px) rotate(-6.3deg);
+  }
+}
+
+@keyframes float-soft {
+  from {
+    translate: 0 -7px;
+  }
+  to {
+    translate: 0 11px;
+  }
+}
+
+/* =========================================
+   12. Media Queries (Responsive)
+   ========================================= */
+@media (max-width: 1050px) {
+  .hero-card {
+    min-height: 640px;
+  }
+  .topbar {
+    grid-template-columns: 90px 1fr 92px;
+    padding-inline: 54px;
+  }
+  .nav-menu {
+    gap: 25px;
+  }
+  .hero-content {
+    grid-template-columns: minmax(240px, 0.78fr) minmax(360px, 1.22fr);
+    padding-inline: 58px;
+  }
+  .hero-art {
+    right: 2%;
+    width: 66%;
+  }
+  .controller {
+    width: clamp(390px, 51vw, 560px);
+  }
+}
+
+@media (max-width: 820px) {
+  .scene {
+    align-items: start;
+    padding: 15px;
+  }
+  .hero-card {
+    width: min(100%, 720px);
+    min-height: max(760px, calc(100vh - 30px));
+    aspect-ratio: auto;
+    border-radius: 36px;
+  }
+  .hero-card::before {
+    inset: 11px;
+    border-radius: 27px;
+  }
+  .topbar {
+    grid-template-columns: auto 1fr auto;
+    gap: 14px;
+    padding: 30px 30px 0;
+  }
+  .signin {
+    display: none;
+  }
+  .nav-toggle {
+    position: relative;
+    z-index: 25;
+    display: inline-grid;
+    width: 46px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(11, 12, 29, 0.2);
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    justify-self: end;
+  }
+  .nav-toggle span {
+    grid-area: 1 / 1;
+    width: 18px;
+    height: 2px;
+    border-radius: 999px;
+    background: #fff;
+    transition:
+      transform 260ms var(--ease-out),
+      opacity 180ms var(--ease-out);
+  }
+  .nav-toggle span:nth-child(1) {
+    transform: translateY(-6px);
+  }
+  .nav-toggle span:nth-child(3) {
+    transform: translateY(6px);
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: rotate(45deg);
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: rotate(-45deg);
+  }
+  .nav-menu {
+    position: absolute;
+    top: 84px;
+    right: 25px;
+    left: 25px;
+    z-index: 22;
+    display: grid;
+    justify-content: stretch;
+    max-height: 0;
+    gap: 2px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    background: rgba(29, 28, 78, 0.46);
+    box-shadow: 0 24px 56px rgba(37, 31, 114, 0.34);
+    backdrop-filter: blur(19px);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition:
+      max-height 340ms var(--ease-out),
+      opacity 240ms var(--ease-out),
+      padding 240ms var(--ease-out),
+      transform 340ms var(--ease-out);
+  }
+  .nav-menu.is-open {
+    max-height: 390px;
+    padding: 14px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .nav-menu a {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+  }
+  .nav-menu a::after {
+    display: none;
+  }
+  .nav-menu a:hover,
+  .nav-menu a:focus-visible {
+    background: rgba(255, 255, 255, 0.11);
+    transform: none;
+  }
+  .nav-signin {
+    display: grid !important;
+    width: min(180px, 100%);
+    margin: 8px auto 2px;
+  }
+  .hero-content {
+    display: block;
+    min-height: 0;
+    padding: 64px 32px 42px;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 9;
+    max-width: 470px;
+    transform: none;
+  }
+  .eyebrow {
+    margin-left: 52px;
+  }
+  h1 {
+    margin-bottom: 22px;
+    font-size: clamp(45px, 13vw, 66px);
+  }
+  .hero-copy p {
+    max-width: 350px;
+    font-size: 12px;
+  }
+  .hero-actions {
+    gap: 14px;
+  }
+  .hero-art {
+    top: auto;
+    right: -8%;
+    bottom: 2%;
+    width: 108%;
+    height: 46%;
+  }
+  .controller {
+    top: 72%;
+    right: 5%;
+    width: min(94vw, 500px);
+  }
+  .bubble--small-left {
+    top: 51%;
+    left: 54%;
+  }
+  .bubble--front-big {
+    right: 18%;
+    bottom: 7%;
+  }
+  .bubble--front-low {
+    right: 7%;
+  }
+  .signature {
+    bottom: 38px;
+    left: 34px;
+  }
+}
+
+@media (max-width: 520px) {
+  .scene {
+    padding: 10px;
+  }
+  .hero-card {
+    min-height: 760px;
+    border-radius: 30px;
+  }
+  .topbar {
+    padding: 24px 23px 0;
+  }
+  .hero-content {
+    padding: 52px 24px 38px;
+  }
+  .hero-copy p {
+    width: 100%;
+  }
+  .btn {
+    min-height: 43px;
+  }
+  .btn--light {
+    min-width: 132px;
+  }
+  .hero-art {
+    right: -14%;
+    bottom: 0;
+    width: 118%;
+  }
+  .controller {
+    top: 74%;
+    right: 4%;
+    width: min(104vw, 455px);
+  }
+  .bubble--tiny-top {
+    top: 22%;
+    left: 50%;
+    width: 52px;
+    height: 32px;
+  }
+  .bubble--mini-copy {
+    top: 59%;
+    left: 43%;
+  }
+  .backdrop-orb--right {
+    right: -18%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* =========================================
+   12. Checkout / Buy Page Styles
+   ========================================= */
+.checkout-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 110px);
+  padding: 0 clamp(36px, 9.3vw, 128px) 20px;
+  overflow-y: auto; /* عشان السكرول */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.checkout-section::-webkit-scrollbar {
+  width: 6px;
+}
+.checkout-section::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.checkout-header h1 {
+  font-size: clamp(32px, 4vw, 42px);
+  margin: 3px 0 5px 0;
+}
+
+.checkout-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  margin: 5px 0px 10px 0px;
+}
+
+.checkout-wrapper {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.checkout-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.checkout-box h2 {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+.form-row .form-group {
+  flex: 1;
+}
+
+/* ملخص الطلب */
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.summary-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-details h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.summary-details p {
+  margin: 0;
+  color: var(--cyan);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.summary-totals {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 20px;
+  padding-top: 15px;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.total-line.grand-total {
+  font-size: 18px;
+  color: #fff;
+  font-weight: 800;
+  margin-top: 15px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  padding-top: 15px;
+}
+
+.btn-checkout {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--violet);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 20px;
+  font-family: inherit;
+}
+
+.btn-checkout:hover {
+  background: var(--violet-deep);
+  box-shadow: 0 8px 20px rgba(115, 92, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* التجاوب مع الموبايل لصفحة الشراء */
+@media (max-width: 900px) {
+  .checkout-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   13. Games Catalog Page Styles
+   ========================================= */
+.games-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 110px);
+  padding: 0 clamp(36px, 9.3vw, 128px) 20px;
+}
+
+.games-header h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 0 0 5px 0;
+}
+
+.games-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.games-grid {
+  display: grid;
+  /* حجم الكارت أصغر شوية من المنتجات عشان يناسب أغلفة الألعاب */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+  overflow-y: auto;
+  padding-top: 20px; /* عشان الـ Hover ميتغطاش من فوق */
+  padding-bottom: 40px;
+  /* إخفاء شريط السكرول لشكل أنظف */
+  scrollbar-width: none;
+}
+
+.games-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.game-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s var(--ease-out),
+    background 0.3s var(--ease-out);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.game-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.game-img-wrapper {
+  width: 100%;
+  aspect-ratio: 3/4; /* نسبة طول وعرض أغلفة الألعاب */
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.game-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill; /* عشان الصورة تملى الغلاف من غير ما تتبكسل */
+  transition: transform 0.4s var(--ease-out);
+}
+
+.game-card:hover .game-img {
+  transform: scale(1.08); /* تأثير الزووم عند الوقوف بالماوس */
+}
+
+.game-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px;
+
+  /* الأكواد الجديدة عشان النص ينزل سطر جديد براحته */
+  white-space: normal;
+  line-height: 1.3; /* بيظبط المسافة بين السطرين عشان يكون شكلهم مريح للعين */
+}
+
+.game-genre {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 12px;
+}
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* بتزق السعر والزرار لتحت خالص */
+}
+
+.game-price {
+  font-size: 15px;
+  color: var(--cyan);
+  font-weight: 700;
+  margin: 0;
+}
+
+.btn-play {
+  background: var(--violet);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.btn-play:hover {
+  background: var(--violet-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(115, 92, 255, 0.4);
+}
+
+/* =========================================
+   14. PS Plus Page Styles
+   ========================================= */
+.psplus-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 110px);
+  padding: 0 clamp(36px, 9.3vw, 128px) 20px;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.plan-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 30px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.plan-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--cyan);
+}
+
+.plan-name {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.plan-price {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-bottom: 20px;
+}
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+.plan-features li {
+  margin-bottom: 10px;
+}
+
+.btn-plan {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--violet);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+/* =========================================
+   15. Explore Page Styles (Bento Grid)
+   ========================================= */
+.explore-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 110px);
+  padding: 0 clamp(36px, 9.3vw, 128px) 20px;
+}
+
+.explore-header h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 0 0 5px 0;
+}
+
+.explore-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  overflow-y: auto;
+  padding-bottom: 40px;
+  /* إخفاء شريط السكرول لشكل أنظف */
+  scrollbar-width: none;
+}
+
+.explore-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.explore-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+}
+
+.explore-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.explore-card i {
+  font-size: 40px;
+  margin-bottom: 15px;
+  margin-top: auto;
+}
+
+.explore-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 5px 0;
+  color: #fff;
+  z-index: 2;
+}
+
+.explore-card p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  z-index: 2;
+}
+
+/* الكارت الكبير المميز للشاشات الكبيرة */
+@media (min-width: 768px) {
+  .explore-card.large {
+    grid-column: span 2;
+    grid-row: span 2;
+    min-height: 420px;
+    background: linear-gradient(
+      135deg,
+      rgba(73, 79, 236, 0.4),
+      rgba(250, 155, 219, 0.4)
+    );
+  }
+  .explore-card.large h3 {
+    font-size: 32px;
+  }
+}
+
+/* تأثير لوني خفيف جوه الكروت */
+.glow-bg {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: var(--cyan);
+  filter: blur(80px);
+  opacity: 0.3;
+  top: -50px;
+  right: -50px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.explore-card:nth-child(2) .glow-bg {
+  background: var(--pink);
+}
+.explore-card:nth-child(3) .glow-bg {
+  background: var(--violet);
+}
+
+/* =========================================
+   16. Compare Page Styles
+   ========================================= */
+.compare-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 110px);
+  padding: 0 clamp(20px, 5vw, 128px) 40px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.compare-section::-webkit-scrollbar {
+  display: none;
+}
+
+/* صندوق بيحمي الجدول عشان السكرول على الموبايل */
+.compare-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  margin-top: 20px;
+  scrollbar-width: none; /* إخفاء شريط السكرول لشكل أنظف */
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; /* عشان الجدول ميكشش أوي على الموبايل */
+  text-align: center;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.compare-table th {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--cyan);
+}
+
+/* تظبيط أول عمود (اسم الخاصية) */
+.compare-table td:first-child {
+  font-weight: 700;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* تأثير عند الوقوف بالماوس على الصف */
+.compare-table tr:hover td {
+  background: rgba(255, 255, 255, 0.1);
+  transition: background 0.3s;
+}
+
+/* الأيقونات جوه الجدول */
+.compare-check {
+  color: var(--cyan);
+  font-size: 20px;
+}
+
+.compare-cross {
+  color: var(--pink);
+  font-size: 20px;
+}
+
+/* =========================================
+   17. Live Chat Page Styles
+   ========================================= */
+.chat-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  height: calc(100% - 110px);
+  padding: 0 clamp(20px, 5vw, 40px) 20px;
+}
+
+/* تظبيط الشاشات الصغيرة (الموبايل) */
+@media (max-width: 768px) {
+  .chat-container {
+    grid-template-columns: 1fr;
+  }
+  .chat-sidebar {
+    display: none; /* إخفاء القائمة الجانبية في الموبايل عشان نوفر مساحة */
+  }
+}
+
+.chat-sidebar {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.chat-sidebar h3 {
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.chat-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.chat-contact:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chat-contact.active {
+  border: 1px solid var(--violet);
+  background: rgba(115, 92, 255, 0.2);
+}
+
+.contact-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-weight: bold;
+}
+
+.chat-main {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.chat-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.chat-message {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.chat-message.received {
+  background: rgba(255, 255, 255, 0.1);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px; /* شكل الرسالة المستلمة */
+}
+
+.chat-message.sent {
+  background: var(--violet);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px; /* شكل الرسالة المرسلة */
+}
+
+.chat-input-area {
+  padding: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chat-input-area .form-control {
+  margin-bottom: 0;
+  border-radius: 20px;
+}
+
+.btn-send {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: #000;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.btn-send:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(45, 212, 255, 0.4);
+}
+
+/* =========================================
+   18. FAQ & Help Page Styles
+   ========================================= */
+.faq-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 110px);
+  padding: 0 clamp(20px, 5vw, 128px) 40px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.faq-section::-webkit-scrollbar {
+  display: none;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 40px;
+  margin-top: 10px;
+}
+
+.faq-header h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 10px;
+}
+
+.faq-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+/* صندوق البحث */
+.faq-search-box {
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+  position: relative;
+  width: 100%;
+}
+
+.faq-search-box i {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+.faq-search-box .form-control {
+  padding-left: 50px;
+  border-radius: 30px;
+  margin-bottom: 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.faq-search-box .form-control:focus {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* الأسئلة والإجابات */
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.faq-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.faq-item summary {
+  padding: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none; /* إخفاء السهم الافتراضي */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* علامة الزائد (+) */
+.faq-item summary::after {
+  content: "\f067"; /* كود أيقونة الزائد في FontAwesome */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--cyan);
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+/* لما السؤال يفتح، الزائد يلف ويبقى (x) لونه وردي */
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--pink);
+}
+
+.faq-content {
+  padding: 0 20px 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.6;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  margin-top: 5px;
+  padding-top: 15px;
+}
+
+.faq-content a {
+  color: var(--cyan);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* =========================================
+   19. Read Latest (Article) Page Styles
+   ========================================= */
+.article-section {
+  padding: 0 clamp(36px, 9.3vw, 128px) 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow-y: auto; /* سكرول داخلي لقراءة المقال */
+  height: calc(100% - 110px);
+  scrollbar-width: none; /* إخفاء شريط السكرول لشكل أنظف */
+}
+
+.article-section::-webkit-scrollbar {
+  display: none;
+}
+
+.article-hero-img {
+  width: 100%;
+  height: 300px;
+  object-fit: fill;
+  border-radius: 24px;
+  margin-bottom: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.article-meta {
+  display: flex;
+  gap: 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.article-meta i {
+  color: var(--cyan);
+  margin-right: 5px;
+}
+
+.article-content {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.article-content h2 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+/* =========================================
+   20. Subscribe Page Styles
+   ========================================= */
+.subscribe-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100% - 110px);
+  padding: 0 clamp(20px, 5vw, 40px);
+}
+
+.subscribe-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  padding: 50px 40px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.subscribe-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.subscribe-icon {
+  font-size: 45px;
+  color: var(--cyan);
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 15px rgba(45, 212, 255, 0.5));
+}
+
+.subscribe-card h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin-bottom: 10px;
+}
+
+.subscribe-card p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.subscribe-form .form-control {
+  text-align: center;
+}
+
+.btn-subscribe {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--violet);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.btn-subscribe:hover {
+  background: var(--violet-deep);
+  box-shadow: 0 8px 20px rgba(115, 92, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   21. Book Now Page Styles
+   ========================================= */
+.book-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start; /* السر هنا: عشان ميقصش الفورمة ويسمح بالسكرول */
+  justify-content: center;
+  height: calc(100% - 110px);
+  padding: 20px clamp(20px, 5vw, 40px) 40px; /* مساحة للتنفس من فوق وتحت */
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.book-section::-webkit-scrollbar {
+  display: none;
+}
+
+.book-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 30px; /* قللنا المسافات الداخلية شوية عشان تتلم */
+  max-width: 650px;
+  width: 100%;
+  margin: auto; /* هيخليها تتوسطن أوتوماتيك لو الشاشة كبيرة */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+.book-header {
+  text-align: center;
+  margin-bottom: 20px; /* قللنا المسافة دي عشان نوفر مساحة */
+}
+
+.book-header h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.book-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+/* تظبيط مسافات الفورمة نفسها */
+.book-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px; /* قللنا الفراغات بين الخانات من 20 لـ 15 */
+}
+
+/* الخانات اللي بتاخد عرض كامل */
+.full-width {
+  grid-column: span 2;
+}
+
+/* تظبيط شكل القوائم المنسدلة (Select) والتاريخ */
+.book-form select.form-control,
+.book-form input[type="date"].form-control,
+.book-form input[type="time"].form-control {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* تظبيط أيقونة التقويم في بعض المتصفحات */
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+  .book-form {
+    grid-template-columns: 1fr;
+  }
+  .full-width {
+    grid-column: span 1;
+  }
+  .book-card {
+    padding: 25px 20px;
+  }
+}
+
+/* =========================================
+   22. View Events Page Styles
+   ========================================= */
+.events-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 110px);
+  padding: 0 clamp(20px, 5vw, 128px) 40px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.events-section::-webkit-scrollbar {
+  display: none;
+}
+
+.events-header {
+  text-align: center;
+  margin-bottom: 40px;
+  margin-top: 10px;
+}
+
+.events-header h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 10px 0;
+  color: #fff;
+}
+
+.events-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.event-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.event-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.event-date-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.event-calendar-box {
+  background: var(--cyan);
+  color: #000;
+  border-radius: 12px;
+  padding: 10px 15px;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 5px 15px rgba(45, 212, 255, 0.3);
+}
+
+.event-calendar-box span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.event-calendar-box strong {
+  font-size: 24px;
+}
+
+.event-info h3 {
+  font-size: 18px;
+  margin: 0 0 8px 0;
+  color: #fff;
+  font-weight: 700;
+}
+
+.event-info p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.event-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* بتزق الجزء ده لتحت خالص */
+  padding-top: 20px;
+}
+
+.event-location {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.event-location i {
+  color: var(--pink);
+}
+
+.btn-event {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-event:hover {
+  background: var(--violet);
+  border-color: var(--violet);
+  box-shadow: 0 5px 15px rgba(115, 92, 255, 0.4);
+}
+
+/* =========================================
+   تظبيط صفحة الشراء للشاشات الكبيرة (لاب توب)
+   لمنع السكرول نهائياً وجعلها بحجم الشاشة
+   ========================================= */
+@media (min-width: 901px) {
+  .checkout-section {
+    padding-bottom: 0;
+    overflow-y: hidden; /* منع السكرول نهائياً */
+  }
+  .checkout-header {
+    margin-bottom: 10px;
+  }
+  .checkout-header h1 {
+    font-size: clamp(28px, 3vw, 36px);
+  }
+  .checkout-header p {
+    margin-bottom: 10px;
+  }
+  .checkout-wrapper {
+    gap: 20px;
+    padding-bottom: 0;
+  }
+  .checkout-box {
+    padding: 15px 20px; /* تصغير المسافات الداخلية للكارت */
+  }
+  .checkout-box h2 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+  /* تصغير خانات الكتابة قليلاً لتناسب الشاشة */
+  .form-group {
+    gap: 4px;
+  }
+  .form-control {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  /* تصغير ملخص الطلب */
+  .summary-item {
+    margin-bottom: 10px;
+  }
+  .summary-item img {
+    width: 50px;
+    height: 50px;
+  }
+  .summary-totals {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .total-line {
+    margin-bottom: 5px;
+  }
+  .total-line.grand-total {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 16px;
+  }
+  .btn-checkout {
+    padding: 10px;
+    margin-top: 15px;
+  }
+}
+
+/* =========================================
+   إرجاع السكرول بشكل طبيعي في الآيباد والموبايل
+   ========================================= */
+@media (max-width: 900px) {
+  .checkout-section {
+    overflow-y: auto; /* السماح بالسكرول */
+    scrollbar-width: thin;
+  }
+
+  .checkout-section::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+
+  .checkout-section::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PS Plus - PlayStation</title>
+    <link rel="icon" href="../img/playstation.jpg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="page-loader" id="page-loader"><div class="spinner"></div></div>
+
+    <div class="scene" data-scene>
+      <span class="backdrop-orb backdrop-orb--top"></span>
+      <main class="hero-card">
+        <header class="topbar">
+          <div class="brand-group">
+            <button class="btn-back" onclick="history.back()">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <a class="brand" href="../index.html"
+              ><i class="fa-brands fa-playstation"></i
+            ></a>
+          </div>
+          <nav class="nav-menu" id="primary-navigation" data-nav-menu>
+            <a href="../index.html">Home</a>
+            <a href="../html/games.html">Games</a>
+          </nav>
+        </header>
+
+        <section class="psplus-section">
+          <div class="games-header">
+            <h1>PlayStation Plus</h1>
+            <p>Choose the plan that's right for you.</p>
+          </div>
+
+          <div class="plans-grid">
+            <div class="plan-card">
+              <h3 class="plan-name">Essential</h3>
+              <p class="plan-price">
+                $9.99<span style="font-size: 14px; color: #777">/mo</span>
+              </p>
+              <ul class="plan-features">
+                <li>Monthly Games</li>
+                <li>Online Multiplayer</li>
+                <li>Exclusive Discounts</li>
+              </ul>
+              <button class="btn-plan">Subscribe</button>
+            </div>
+
+            <div class="plan-card">
+              <h3 class="plan-name">Extra</h3>
+              <p class="plan-price">
+                $14.99<span style="font-size: 14px; color: #777">/mo</span>
+              </p>
+              <ul class="plan-features">
+                <li>Everything in Essential</li>
+                <li>Game Catalog (400+ games)</li>
+                <li>Ubisoft+ Classics</li>
+              </ul>
+              <button class="btn-plan">Subscribe</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

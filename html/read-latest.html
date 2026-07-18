@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Read Latest - PlayStation</title>
+    <link rel="icon" href="../img/playstation.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- شاشة التحميل -->
+    <div class="page-loader" id="page-loader">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="scene" data-scene>
+      <span class="backdrop-orb backdrop-orb--top"></span>
+      <span class="backdrop-orb backdrop-orb--cap"></span>
+      <span class="backdrop-orb backdrop-orb--bottom"></span>
+      <span class="backdrop-orb backdrop-orb--right"></span>
+
+      <main class="hero-card" aria-label="Article Page">
+        <span class="card-glow card-glow--left"></span>
+        <span class="card-glow card-glow--right"></span>
+
+        <!-- Header / Navbar -->
+        <header class="topbar">
+          <div class="brand-group">
+            <button
+              class="btn-back"
+              onclick="history.back()"
+              aria-label="Go back"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <a class="brand" href="../index.html" aria-label="PlayStation home">
+              <i class="fa-brands fa-playstation"></i>
+            </a>
+          </div>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+
+          <nav
+            class="nav-menu"
+            id="primary-navigation"
+            data-nav-menu
+            aria-label="Primary navigation"
+          >
+            <a href="../index.html">Home</a>
+            <a href="../html/news.html">News</a>
+            <a href="../html/read-latest.html" style="color: #fff">Article</a>
+          </nav>
+        </header>
+
+        <!-- منطقة قراءة المقال -->
+        <section class="article-section">
+          <!-- صورة المقال -->
+          <img
+            src="../img/R.png"
+            alt="PS5 News Update"
+            class="article-hero-img"
+          />
+
+          <div class="games-header" style="margin-bottom: 10px">
+            <h1 style="font-size: clamp(28px, 4vw, 42px)">
+              The Future of Gaming is Here
+            </h1>
+          </div>
+
+          <!-- تفاصيل النشر -->
+          <div class="article-meta">
+            <span><i class="fa-solid fa-user"></i> PlayStation Team</span>
+            <span><i class="fa-solid fa-calendar-days"></i> Oct 24, 2026</span>
+            <span><i class="fa-solid fa-clock"></i> 3 min read</span>
+          </div>
+
+          <!-- محتوى المقال -->
+          <article class="article-content">
+            <p>
+              Welcome to a new era of gaming. With the latest hardware
+              advancements and our upcoming exclusive titles, we are pushing the
+              boundaries of what is possible in interactive entertainment.
+            </p>
+
+            <h2>Unmatched Immersion</h2>
+            <p>
+              From the haptic feedback in your DualSense controller to the 3D
+              Audio that surrounds you, every single detail is crafted to make
+              you feel like you are truly inside the game world. The ultra-high
+              speed SSD ensures that your loading times are near-instantaneous,
+              keeping you in the action.
+            </p>
+
+            <h2>What's Next?</h2>
+            <p>
+              Our studios are working tirelessly on the next generation of
+              blockbuster games. Expect breathtaking visuals, deeper narratives,
+              and innovative gameplay mechanics that will redefine the medium.
+            </p>
+
+            <p style="margin-top: 25px">
+              Stay tuned for more updates, and keep exploring our latest
+              releases on our
+              <a
+                href="../html/games.html"
+                style="
+                  color: var(--cyan);
+                  font-weight: 600;
+                  text-decoration: underline;
+                "
+                >Games page</a
+              >.
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
